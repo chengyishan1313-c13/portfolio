@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Junge&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body>
+
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="#about" class="site-header__brand">Portfolio</a>
+      <nav class="site-header__nav" aria-label="页面导航">
+        <a href="#about" class="nav-link active" data-section="about">about</a>
+        <a href="#work" class="nav-link" data-section="work">work</a>
+        <a href="#experience" class="nav-link" data-section="experience">experience</a>
+        <a href="#contact" class="nav-link" data-section="contact">contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 滚动进度指示 -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar"></div>
+  </div>
+
+  <main>
+
+    <!-- About Me — 开头海报 -->
+    <section id="about" class="section section--hero" data-section="about">
+      <div class="hero">
+        <!-- 放在海报后渲染，配合 z-index 确保叠在上层；视觉顺序由 CSS order 拉回上方 -->
+        <h1 class="hero__title">Welcome To My World</h1>
+        <div class="hero__stage">
+          <button
+            type="button"
+            class="hero__shot"
+            id="heroShot"
+            aria-expanded="false"
+            aria-controls="heroBio"
+            aria-label="点击查看自我介绍"
+          >
+            <img
+              src="/assets/photo-booth.png"
+              alt="Photo Booth 里抱着狸花猫的自拍截图"
+              class="hero__shot-img"
+              width="1024"
+              height="807"
+              draggable="false"
+            />
+          </button>
+          <img
+            src="/assets/hero-guide.png"
+            alt=""
+            class="hero__guide"
+            width="189"
+            height="329"
+            draggable="false"
+            aria-hidden="true"
+          />
+        </div>
+        <div class="hero__bio" id="heroBio" hidden>
+          <p class="hero__bio-line" data-type-line></p>
+          <p class="hero__bio-line" data-type-line></p>
+          <p class="hero__bio-line" data-type-line></p>
+          <p class="hero__bio-note" data-type-line data-type-kind="image">
+            <img
+              src="/assets/hero-bio-guide.png"
+              alt=""
+              class="hero__bio-guide"
+              width="220"
+              height="113"
+              draggable="false"
+              hidden
+            />
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section id="work" class="section section--work" data-section="work">
+      <div class="section__inner">
+        <header class="section-header">
+          <h2 class="section-title">Work</h2>
+          <p class="section-subtitle">项目 / 作品 / 创作</p>
+        </header>
+        <div class="work-modules">
+          <a href="/work/google-ads.html" class="work-module work-module--blue work-module--link reveal">
+            <div class="work-module__cover">
+              <img
+                src="/assets/covers/google-ads-cover.png"
+                alt="Google Ads 封面"
+                class="work-module__cover-img"
+                width="768"
+                height="1024"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-module__body">
+              <span class="work-module__label">section 1</span>
+              <h3 class="work-module__title">Google Ads</h3>
+              <hr class="work-module__divider" />
+              <p class="work-module__desc">2025Google广告制作</p>
+            </div>
+          </a>
+
+          <a href="/work/tiktok-content.html" class="work-module work-module--pink work-module--link reveal">
+            <div class="work-module__cover">
+              <img
+                src="/assets/covers/tiktok-cover.png"
+                alt="TikTok Content 封面"
+                class="work-module__cover-img"
+                width="768"
+                height="1024"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-module__body">
+              <span class="work-module__label">section 2</span>
+              <h3 class="work-module__title">TikTok Content</h3>
+              <hr class="work-module__divider" />
+              <p class="work-module__desc">2025TikTok账号内容制作</p>
+            </div>
+          </a>
+
+          <a href="/work/app-demo.html" class="work-module work-module--orange work-module--link reveal">
+            <div class="work-module__cover">
+              <img
+                src="/assets/covers/app-demo-cover.png"
+                alt="App产品演示 封面"
+                class="work-module__cover-img"
+                width="620"
+                height="728"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-module__body">
+              <span class="work-module__label">section 3</span>
+              <h3 class="work-module__title">App产品演示</h3>
+              <hr class="work-module__divider" />
+              <p class="work-module__desc">2025应用商店相关内容制作</p>
+            </div>
+          </a>
+
+          <article
+            class="work-module work-module--yellow work-module--past reveal"
+            id="pastWorkModule"
+            role="button"
+            tabindex="0"
+            aria-haspopup="dialog"
+            aria-controls="pastWorkPopup"
+          >
+            <div class="work-module__cover">
+              <img
+                src="/assets/covers/past-work-cover.png"
+                alt="Past Work 封面"
+                class="work-module__cover-img"
+                width="1024"
+                height="821"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-module__body">
+              <span class="work-module__label">section 4</span>
+              <h3 class="work-module__title">Past Work</h3>
+              <hr class="work-module__divider" />
+              <p class="work-module__desc">往年作品集合集</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Skill -->
+    <section id="experience" class="section section--experience" data-section="experience">
+      <div class="section__inner">
+        <header class="section-header">
+          <h2 class="section-title">Experience &amp; Skill</h2>
+          <p class="section-subtitle">经历 / 技能 / 工具</p>
+        </header>
+        <div class="experience-layout">
+          <div class="experience-col">
+            <h3 class="col-title">Experience</h3>
+            <ul class="timeline">
+              <li class="timeline__item">
+                <span class="timeline__period">2024 — 至今</span>
+                <span class="timeline__role">视频设计师 @ 上海蜂阁信息</span>
+                <span class="timeline__desc">负责 Google 渠道广告投放素材的快速迭代，并独立策划、拍摄与后期制作 TikTok 官方账号内容，助力品牌功能演示与传播。</span>
+              </li>
+              <li class="timeline__item">
+                <span class="timeline__period">2021 — 2024</span>
+                <span class="timeline__role">创意视频设计师 @ 蓝色光标 (BlueFocus)</span>
+                <span class="timeline__desc">专注于多行业视觉素材开发，负责 TikTok 账号从 0 到 1 的搭建，并参与挑战赛及开屏等高规格品牌视频的创意执行。</span>
+              </li>
+              <li class="timeline__item">
+                <span class="timeline__period">2021.04 — 2021.12</span>
+                <span class="timeline__role">影视编辑 @ 上海蝶翠诗 (DHC)</span>
+                <span class="timeline__desc">统筹品牌产品视频及活动宣传片制作，兼顾平面视觉物料设计，确保品牌传播视觉统一。</span>
+              </li>
+            </ul>
+          </div>
+          <div class="experience-col">
+            <h3 class="col-title">Skills</h3>
+            <div class="skill-groups">
+              <div class="skill-group">
+                <h4 class="skill-group__label">方法 (Methods)</h4>
+                <ul class="skill-list">
+                  <li class="skill-tag">视频策划</li>
+                  <li class="skill-tag">视觉设计</li>
+                  <li class="skill-tag">投放迭代</li>
+                </ul>
+              </div>
+              <div class="skill-group">
+                <h4 class="skill-group__label">工具 (Tools)</h4>
+                <ul class="skill-list">
+                  <li class="skill-tag">PR</li>
+                  <li class="skill-tag">Davinci</li>
+                  <li class="skill-tag">AE</li>
+                  <li class="skill-tag">Blender</li>
+                  <li class="skill-tag">C4D</li>
+                  <li class="skill-tag">Figma</li>
+                </ul>
+              </div>
+              <div class="skill-group">
+                <h4 class="skill-group__label">技术 (Techniques)</h4>
+                <ul class="skill-list">
+                  <li class="skill-tag">交互动效</li>
+                  <li class="skill-tag">剪辑合成</li>
+                  <li class="skill-tag">AR 特效开发</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Me -->
+    <section id="contact" class="section section--contact" data-section="contact">
+      <div class="section__inner">
+        <header class="section-header">
+          <h2 class="section-title">Contact Me</h2>
+          <p class="section-subtitle">欢迎滴滴～</p>
+        </header>
+        <div class="contact-layout">
+          <ul class="contact-links">
+            <li>
+              <button
+                type="button"
+                class="contact-link contact-link--copy"
+                data-copy="chengyishan1313@163.com"
+                aria-label="复制邮箱 chengyishan1313@163.com"
+              >
+                <span class="contact-link__text">邮箱：chengyishan1313@163.com</span>
+                <span class="contact-link__hint" aria-hidden="true">复制</span>
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="contact-link contact-link--copy"
+                data-copy="chengyi3anhahaha"
+                aria-label="复制微信 chengyi3anhahaha"
+              >
+                <span class="contact-link__text">微信：chengyi3anhahaha</span>
+                <span class="contact-link__hint" aria-hidden="true">复制</span>
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="contact-link contact-link--copy"
+                data-copy="15805334197"
+                aria-label="复制电话 15805334197"
+              >
+                <span class="contact-link__text">电话：15805334197</span>
+                <span class="contact-link__hint" aria-hidden="true">复制</span>
+              </button>
+            </li>
+          </ul>
+          <figure class="contact-visual">
+            <img
+              src="/assets/contact-cat.png"
+              alt=""
+              class="contact-visual__img"
+              width="939"
+              height="571"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+        <footer class="site-footer">
+          <p>&copy; 2026 成沂珊. All rights reserved.</p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="past-work-overlay" id="pastWorkOverlay" hidden>
+    <button type="button" class="past-work-overlay__scrim" id="pastWorkScrim" aria-label="关闭视频弹窗"></button>
+    <svg class="past-work-overlay__line" id="pastWorkLine" aria-hidden="true"></svg>
+    <div
+      class="past-work-popup"
+      id="pastWorkPopup"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Past Work 视频"
+    >
+      <div class="past-work-popup__header">
+        <span class="past-work-popup__label">{{ PAST WORK }}</span>
+        <button type="button" class="past-work-popup__close" id="pastWorkClose" aria-label="关闭">×</button>
+      </div>
+      <div class="past-work-popup__player" id="pastWorkPlayer"></div>
+    </div>
+  </div>
+
+  <script src="/scripts/main.js"></script>
+</body>
+</html>

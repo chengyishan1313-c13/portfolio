@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Ads — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/google-ads.css" />
+</head>
+<body>
+
+  <div class="play-backdrop" id="playBackdrop" aria-hidden="true"></div>
+  <div class="bottom-fade" id="bottomFade" aria-hidden="true"></div>
+
+  <div class="gallery-page">
+    <header class="gallery-header">
+      <a href="../index.html#work" class="gallery-header__back">
+        <span class="gallery-header__back-icon">←</span>
+        work
+      </a>
+      <h1 class="gallery-header__title">Google Ads</h1>
+      <span class="gallery-header__badge">10 videos</span>
+    </header>
+
+    <main class="gallery-main">
+      <div class="decks-root" id="decksRoot"></div>
+    </main>
+
+    <footer class="gallery-footer">
+      <span class="gallery-footer__tag">Google Ads</span>
+      <h2 class="gallery-footer__title">Showcase</h2>
+      <p class="gallery-footer__hint">悬停浏览 · 点击播放</p>
+    </footer>
+  </div>
+
+  <script src="../scripts/google-ads-videos.js"></script>
+  <script src="../scripts/google-ads.js"></script>
+</body>
+</html>

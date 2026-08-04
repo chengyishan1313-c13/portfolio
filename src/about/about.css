@@ -1,0 +1,217 @@
+/* ── About — 两端对齐文字墙 ── */
+
+.about-poster {
+  --paper: #f2efe9;
+  --ink: #2b2b2b;
+  --muted: #6f6a63;
+  --font-heavy: 'Noto Sans SC', 'PingFang SC', 'Helvetica Neue', sans-serif;
+  --font-serif: 'Noto Serif SC', 'ZCOOL XiaoWei', Georgia, serif;
+
+  position: relative;
+  height: calc(100vh - var(--header-height, 64px));
+  min-height: 520px;
+  padding: clamp(0.75rem, 1.8vw, 1.5rem);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-heavy);
+  overflow: hidden;
+}
+
+.about-poster__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+.about-poster__frame {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 顶部胶囊条 */
+.about-poster__pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex: none;
+  padding: clamp(0.45rem, 1vw, 0.7rem) clamp(1rem, 2vw, 1.6rem);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-size: clamp(0.7rem, 1.05vw, 0.88rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.about-poster__pill-left {
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+.about-poster__pill-right {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* 底部脚注 */
+.about-poster__foot {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  flex: none;
+  padding: 0 clamp(0.25rem, 1vw, 0.75rem);
+  font-size: clamp(0.7rem, 1.05vw, 0.88rem);
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* ── 文字墙 ── */
+.type-wall {
+  --chrome: clamp(6.5rem, 15vh, 9.5rem);
+  --wall-h: calc(100vh - var(--header-height, 64px) - var(--chrome));
+  --cap-unit: calc(var(--wall-h) / var(--rows) * 0.84);
+
+  container-type: inline-size;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  max-width: min(1080px, 94vw);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(0.5rem, 2vh, 1.5rem) 0;
+}
+
+.type-line {
+  --u: 12;
+  --cw: 1;
+
+  /* 宽度铺满 与 高度上限 取较小值 */
+  font-size: min(calc(100cqw / var(--u)), calc(var(--cap-unit) * var(--cw)));
+
+  /* 入场遮罩：留出 emoji 超出行高的余量，动画结束后放开 */
+  overflow: hidden;
+  padding: 0.14em 0;
+  margin: -0.14em 0;
+}
+
+.type-line.is-revealed {
+  overflow: visible;
+}
+
+.type-line__inner {
+  text-align: justify;
+  text-align-last: justify;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+/* 行内文字 */
+.w {
+  font-weight: 900;
+}
+
+.w--light {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.w--serif {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* ── 内联 emoji / 图片槽位 ── */
+.visual-slot {
+  display: inline-block;
+  vertical-align: baseline;
+  line-height: 1;
+}
+
+.visual-slot--sm { font-size: 0.85em; }
+.visual-slot--md { font-size: 1em; }
+.visual-slot--lg { font-size: 1.05em; }
+.visual-slot--xl { font-size: 1.2em; }
+
+.visual-slot__emoji {
+  display: inline-block;
+  line-height: 1;
+  filter: drop-shadow(0 0.06em 0.12em rgba(0, 0, 0, 0.12));
+}
+
+.visual-slot__img {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  object-fit: contain;
+  vertical-align: -0.15em;
+  user-select: none;
+}
+
+/* ── 角落人物 ── */
+.character-layer {
+  position: absolute;
+  right: -2%;
+  bottom: -1%;
+  width: clamp(110px, 16vw, 220px);
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.character-layer__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.12));
+}
+
+/* ── 移动端 ── */
+@media (max-width: 768px) {
+  .about-poster {
+    padding: 0.75rem;
+  }
+
+  .type-wall {
+    --chrome: clamp(5.5rem, 13vh, 8rem);
+    max-width: 100%;
+    padding: clamp(0.5rem, 1.5vh, 1rem) 0;
+  }
+
+  .character-layer {
+    width: clamp(84px, 24vw, 130px);
+    right: -3%;
+    bottom: -1%;
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-poster * {
+    animation: none !important;
+  }
+}
